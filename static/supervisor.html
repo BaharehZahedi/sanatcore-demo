@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل وب سرپرست | حافظه هوشمند صنعت</title>
+  <link rel="icon" type="image/svg+xml" href="/static/assets/pwa-icon.svg" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="stylesheet" href="/static/css/corporate.css" />
+  <style>
+    .engine-chain-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .chain-card {
+      border-radius: 16px;
+      border: 1.5px solid #DCE4EE;
+      background: #F8FAFC;
+      padding: 0.8rem 0.9rem;
+    }
+    .chain-card.active {
+      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+      border-color: #0F766E;
+      box-shadow: 0 4px 0 #0F766E;
+    }
+    .approval-card {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE4EE;
+      border-right: 6px solid #D97706;
+      border-radius: 20px;
+      padding: 1.05rem 1.2rem;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 5px 0 #D8E1EC, 0 10px 24px rgba(11, 31, 58, 0.06);
+    }
+    .approval-card.approved { border-right-color: #059669; }
+    .approval-card.rejected { border-right-color: #E11D48; }
+    .kb-item {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE4EE;
+      border-radius: 18px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .kb-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .audit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 0.83rem;
+    }
+    @media (max-width: 900px) {
+      .engine-chain-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Compact Welcome Modal Over Supervisor Dashboard -->
+  <div id="sup-welcome-modal" class="modal-backdrop hidden">
+    <div class="welcome-card">
+      <div class="tag tag-sop" style="margin-bottom:0.5rem;">🖥️ پنل وب سرپرست فنی · نسخه ۳.۰ (هوش عملیاتی + Draft→Verified)</div>
+      <h2 style="font-weight:900;font-size:1.22rem;margin-bottom:0.2rem;">
+        به نسخه اولیه حافظه صنعتی خوش آمدید!
+      </h2>
+      <div class="w-regular" style="font-size:0.86rem;color:#475569;margin-bottom:0.75rem;">
+        ترتیب کارها و قابلیت‌های کلیدی پنل سرپرست به این صورت است:
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۱</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">صف تایید زنده (قفل مراحل + تایید تجربیات Draft→Verified)</div>
+          <div class="w-thin" style="font-size:0.78rem;">درخواست‌های قفل حساس و پیش‌نویس تجربیات اپراتورها لحظه‌ای اینجا بررسی و تایید می‌شوند.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۲</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">تحلیل و هوش عملیاتی + بسته آماده Power BI</div>
+          <div class="w-thin" style="font-size:0.78rem;">پایش روند انرژی بویلر (PdM)، پارتوی تجهیزات، الگوی شیفت‌ها، Living SOP و امتیاز استادکاران.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۳</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">عیب‌یابی صوتی/متنی و شبیه‌ساز انرژی بویلر</div>
+          <div class="w-thin" style="font-size:0.78rem;">تحلیل تجهیزات دمو با دکمه‌های مجزای «شروع ضبط» و «قطع ویس» و صدور دستورکار.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۴</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">گزارش‌های رسمی هفتگی/ماهانه (PDF و Excel)</div>
+          <div class="w-thin" style="font-size:0.78rem;">خروجی رسمی مدیریتی و ممیزی GMP در قالب PDF و اکسل تحلیلی چندشیته.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.55rem;margin-top:0.85rem;">
+        <button id="sup-welcome-start" class="btn btn-primary" style="flex:1.4;">شروع کار ←</button>
+        <button id="sup-welcome-skip" class="btn" style="flex:1;">شروع بدون راهنما</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Top Corporate Panelry-Style Sticky Navbar -->
+    <nav class="top-navbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">ح</div>
+        <div>
+          <div class="brand-title">حافظه صنعت · پنل سرپرست</div>
+          <div class="brand-sub">
+            <span class="live-dot" id="sup-engine-dot"></span>
+            <span id="sup-engine-label">در حال اتصال به هسته On-Premise...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <button type="button" class="btn nav-btn btn-primary" id="nav-home" data-view="home">صفحه اصلی</button>
+        <button type="button" class="btn nav-btn" id="nav-approvals" data-view="approvals">
+          🛡️ صف تایید زنده
+          <span id="nav-pending-badge" class="badge-count hidden">0</span>
+        </button>
+        <button type="button" class="btn nav-btn" id="nav-analytics" data-view="analytics">📈 هوش عملیاتی</button>
+        <button type="button" class="btn nav-btn" id="nav-diag" data-view="diag">۱. عیب‌یابی و انرژی</button>
+        <button type="button" class="btn nav-btn" id="nav-kb" data-view="kb">۲. حافظه و تجربه</button>
+        <button type="button" class="btn nav-btn" id="nav-reports" data-view="reports">📊 گزارش‌ها</button>
+        <button type="button" class="btn nav-btn" id="nav-settings" data-view="settings">👤 تنظیمات AI</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.45rem;">
+        <a href="/operator" target="_blank" id="open-pwa-btn" class="btn btn-sm btn-navy">
+          📱 PWA اپراتور
+        </a>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         VIEW 1: HOME
+         ====================================================================== -->
+    <section id="view-sup-home">
+      <div class="hero-frame">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" id="sup-hero-welcome">🏭 پلتفرم سازمانی On-Premise · پنل سرپرست فنی</div>
+          <h1 class="hero-title" id="sup-hero-title">حافظه هوشمند عملیاتی و مرکز فرماندهی انرژی کارخانه</h1>
+          <p class="hero-desc">
+            مدیریت زنده درخواست‌های تایید قفل‌ها و پیش‌نویس تجربیات (Draft→Verified)، داشبورد تحلیل و نگهداری پیش‌بینانه انرژی (PdM)،
+            خروجی آماده Power BI و گزارش‌گیری رسمی هفتگی/ماهانه روی سرور داخلی کارخانه.
+          </p>
+          <div class="pill-row">
+            <span class="corp-pill online" id="hero-engine-pill">🟢 هسته ایجنتی On-Premise فعال</span>
+            <span class="corp-pill" id="hero-user-pill">👨‍💼 سرپرست فنی</span>
+            <span class="corp-pill" id="hero-kb-pill">📚 پایگاه دانش آماده</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/static/assets/hero_factory.svg" alt="نمای ایزومتریک صنعتی کارخانه" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-primary" onclick="SupApp.switchView('analytics')">
+          📈 ورود به داشبورد هوش عملیاتی ←
+        </button>
+        <button type="button" class="btn" onclick="SupApp.switchView('approvals')">
+          🛡️ صف تایید زنده (قفل + پیش‌نویس تجربیات)
+        </button>
+        <button type="button" class="btn" onclick="SupApp.switchView('diag')">
+          🛠️ عیب‌یابی مستند و انرژی
+        </button>
+        <button type="button" class="btn" onclick="SupApp.switchView('reports')">
+          📊 گزارش PDF / Excel
+        </button>
+        <a href="/operator" target="_blank" class="btn btn-navy">
+          📱 تست هم‌زمان PWA اپراتور ↗
+        </a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">موارد منتظر تایید (قفل + پیش‌نویس)</div>
+          <div class="kpi-val" id="kpi-pending" style="color:#D97706;">۰</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">کل رکوردهای حافظه تاییدشده</div>
+          <div class="kpi-val" id="kpi-kb-total">۰</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">دستورالعمل رسمی (SOP)</div>
+          <div class="kpi-val" id="kpi-sop">۰</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">تجربیات تاییدشده (Verified)</div>
+          <div class="kpi-val" id="kpi-exp">۰</div>
+        </div>
+      </div>
+
+      <div class="bento-grid-3" style="margin-top:1.1rem;">
+        <div class="card">
+          <img src="/static/assets/icons3d/boiler_3d.svg" style="width:76px;height:62px;object-fit:contain;margin-bottom:0.35rem;" alt="هوش عملیاتی" />
+          <div class="tag tag-approved" style="margin-bottom:0.35rem;">تحلیل هوشمند + Power BI</div>
+          <h3 style="font-weight:900;font-size:1.02rem;margin-bottom:0.25rem;">تحلیل و هوش عملیاتی (PdM)</h3>
+          <p class="w-regular" style="font-size:0.85rem;color:#475569;margin:0 0 0.75rem;">
+            پیش‌بینی رسوب بویلر با رگرسیون خطی، پارتوی تجهیزات، الگوی شیفت، Living SOP و خروجی آماده Power BI.
+          </p>
+          <button type="button" class="btn btn-sm btn-primary btn-block" onclick="SupApp.switchView('analytics')">مشاهده داشبورد تحلیل ←</button>
+        </div>
+
+        <div class="card">
+          <img src="/static/assets/icons3d/plc_guard_3d.svg" style="width:76px;height:62px;object-fit:contain;margin-bottom:0.35rem;" alt="صف تایید" />
+          <div class="tag tag-pending" style="margin-bottom:0.35rem;">حاکمیت و امنیت حافظه</div>
+          <h3 style="font-weight:900;font-size:1.02rem;margin-bottom:0.25rem;">صف قفل‌ها + تایید تجربیات</h3>
+          <p class="w-regular" style="font-size:0.85rem;color:#475569;margin:0 0 0.75rem;">
+            باز کردن زنده قفل‌های حساس اپراتور و بررسی پیش‌نویس تجربیات جدید (Draft→Verified) برای جلوگیری از مسمومیت حافظه.
+          </p>
+          <button type="button" class="btn btn-sm btn-block" onclick="SupApp.switchView('approvals')">باز کردن صف تایید ←</button>
+        </div>
+
+        <div class="card">
+          <img src="/static/assets/icons3d/voice_3d.svg" style="width:76px;height:62px;object-fit:contain;margin-bottom:0.35rem;" alt="عیب‌یابی و گزارش" />
+          <div class="tag tag-exp" style="margin-bottom:0.35rem;">عملیات + گزارش‌گیری</div>
+          <h3 style="font-weight:900;font-size:1.02rem;margin-bottom:0.25rem;">عیب‌یابی صوتی و گزارش رسمی</h3>
+          <p class="w-regular" style="font-size:0.85rem;color:#475569;margin:0 0 0.75rem;">
+            عیب‌یابی صوتی/متنی، شبیه‌ساز اتلاف سوخت بویلر و خروجی رسمی هفتگی/ماهانه در فرمت PDF و Excel.
+          </p>
+          <button type="button" class="btn btn-sm btn-block" onclick="SupApp.switchView('diag')">ورود به میز کار ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: LIVE GOVERNANCE QUEUE (HITL Step Unlocks + Draft -> Verified Experiences)
+         ====================================================================== -->
+    <section id="view-sup-approvals" class="hidden">
+      <div class="card" style="margin-bottom:1rem;border-right:6px solid #D97706;">
+        <div class="section-head" style="margin:0;">
+          <div>
+            <h2 style="font-weight:900;font-size:1.3rem;">🛡️ مرکز تایید زنده (قفل گام‌های حساس + تایید تجربیات Draft→Verified)</h2>
+            <div class="w-thin" style="font-size:0.86rem;">
+              کنترل دوگانه ایمنی: باز کردن لحظه‌ای قفل‌های اجرایی اپراتور و تایید پیش‌نویس تجربیات پیش از ورود به حافظه زنده کارخانه.
+            </div>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" class="btn btn-sm" id="sup-refresh-approvals">🔄 بروزرسانی</button>
+            <a href="/operator" target="_blank" class="btn btn-sm btn-navy">📱 تست ارسال از PWA ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtab-bar" id="gov-subtabs">
+        <button type="button" class="btn btn-sm btn-primary" data-sub="drafts" id="subtab-drafts">
+          🧠 صف تایید تجربیات (Draft → Verified)
+          <span id="badge-drafts-cnt" class="badge-count hidden">0</span>
+        </button>
+        <button type="button" class="btn btn-sm" data-sub="steps" id="subtab-steps">
+          🔐 صف تایید قفل مراحل حساس (HITL)
+          <span id="badge-steps-cnt" class="badge-count hidden">0</span>
+        </button>
+      </div>
+
+      <div class="two-col-main">
+        <div>
+          <!-- Sub-view A: Draft -> Verified Experience Queue -->
+          <div id="gov-pane-drafts">
+            <div class="section-head">
+              <h3 style="font-weight:900;font-size:1rem;">🧠 پیش‌نویس تجربیات در انتظار ممیزی سرپرست</h3>
+              <span class="tag tag-sop">محافظت در برابر مسمومیت حافظه</span>
+            </div>
+            <div id="sup-drafts-list"></div>
+          </div>
+
+          <!-- Sub-view B: Live Step Unlock Queue -->
+          <div id="gov-pane-steps" class="hidden">
+            <div class="section-head">
+              <h3 style="font-weight:900;font-size:1rem;">🔐 درخواست‌های باز کردن قفل گام‌های حساس</h3>
+              <span class="tag tag-pending">Human-in-the-Loop</span>
+            </div>
+            <div id="sup-approvals-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 style="font-weight:900;font-size:0.98rem;">📜 گزارش ممیزی زنده (Audit Trail)</h3>
+            <span class="tag tag-sop">GMP Ready</span>
+          </div>
+          <div id="sup-audit-list" style="max-height:520px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: OPERATIONAL INTELLIGENCE & ANALYTICS DASHBOARD (+ POWER BI PACK)
+         ====================================================================== -->
+    <section id="view-sup-analytics" class="hidden">
+      <div class="card" style="margin-bottom:1rem;border-right:6px solid #0F766E;">
+        <div class="section-head" style="margin:0;">
+          <div>
+            <h2 style="font-weight:900;font-size:1.3rem;">📈 داشبورد تحلیل و هوش عملیاتی (Operational Intelligence)</h2>
+            <div class="w-thin" style="font-size:0.86rem;">
+              تحلیل زنده روی دیتابیس داخلی کارخانه: نگهداری پیش‌بینانه انرژی بویلر، پارتو ۸۰/۲۰، الگوی شیفت‌ها، Living SOP و امتیاز استادکاران.
+            </div>
+          </div>
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+            <span class="tag tag-sop" id="an-data-comp">در حال محاسبه...</span>
+            <button type="button" class="btn btn-sm" id="an-refresh-btn">🔄 بروزرسانی تحلیل</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Methodology Transparency Box -->
+        <details id="an-methodology-box" style="margin-top:0.8rem;background:#F8FAFC;border:1px solid #DCE4EE;border-radius:14px;padding:0.65rem 0.9rem;">
+          <summary id="an-methodology-btn" style="cursor:pointer;font-weight:700;font-size:0.86rem;color:#0B1F3A;">
+            🧮 این داشبورد بر چه اساسی تحلیل می‌کند؟ (مشاهده منابع داده و فرمول‌های دقیق)
+          </summary>
+          <div id="an-methodology-grid" class="method-grid"></div>
+        </details>
+      </div>
+
+      <!-- Executive Analytics KPI Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">میانگین زمان رفع (MTTR)</div>
+          <div class="kpi-val" id="an-kpi-mttr">—</div>
+          <div class="w-thin" style="font-size:0.75rem;" id="an-kpi-mttr-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">توقف خط نجات‌یافته</div>
+          <div class="kpi-val" id="an-kpi-saved" style="color:#0F766E;">—</div>
+          <div class="w-thin" style="font-size:0.75rem;" id="an-kpi-saved-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">نرخ پوشش مستند حافظه</div>
+          <div class="kpi-val" id="an-kpi-cov">—</div>
+          <div class="w-thin" style="font-size:0.75rem;" id="an-kpi-cov-sub"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">بازگشت سرمایه سرویس بویلر</div>
+          <div class="kpi-val" id="an-kpi-payback" style="color:#D97706;">—</div>
+          <div class="w-thin" style="font-size:0.75rem;" id="an-kpi-payback-sub"></div>
+        </div>
+      </div>
+
+      <!-- Row 1: Boiler Energy-Drift PdM + Equipment Pareto 80/20 -->
+      <div class="analytics-grid-2">
+        <div class="chart-card" id="an-pdm-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 style="font-weight:900;font-size:1.02rem;">🔥 نگهداری پیش‌بینانه انرژی بویلر (Energy-Drift PdM)</h3>
+              <div class="w-thin" style="font-size:0.78rem;">روند دمای دودکش + خط رگرسیون OLS + پیش‌بینی ۷ روز آینده</div>
+            </div>
+            <span class="tag tag-exp" id="an-pdm-slope">شیب: ...</span>
+          </div>
+          <div id="an-pdm-chart"></div>
+          <div id="an-pdm-recommendation"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 style="font-weight:900;font-size:1.02rem;">🎯 تحلیل پارتو ۸۰/۲۰ تجهیزات پرخطا</h3>
+              <div class="w-thin" style="font-size:0.78rem;">تعداد رخداد هر تجهیز و درصد تجمعی برای اولویت‌بندی CAPA</div>
+            </div>
+            <span class="tag tag-sop">Pareto 80/20</span>
+          </div>
+          <div id="an-pareto-chart"></div>
+          <div id="an-pareto-list" style="margin-top:0.55rem;"></div>
+        </div>
+      </div>
+
+      <!-- Row 2: Shift Pattern Analysis + Living SOP Auto-Revision + Expert Leaderboard -->
+      <div class="analytics-grid-even">
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 style="font-weight:900;font-size:1.02rem;">🕒 تحلیل الگوی شیفتی (صبح / عصر / شب)</h3>
+              <div class="w-thin" style="font-size:0.78rem;">کشف ناهنجاری‌های تکرارشونده در زمان تغییر شیفت</div>
+            </div>
+            <span class="tag tag-pending" id="an-peak-shift-tag">اوج خطا: ...</span>
+          </div>
+          <div id="an-shift-tiles" class="shift-card-row"></div>
+
+          <hr style="border:none;border-top:1px solid #E2E8F0;margin:1rem 0 0.85rem;" />
+
+          <div class="chart-title-row" style="margin-bottom:0.45rem;">
+            <div>
+              <h3 style="font-weight:900;font-size:0.98rem;">📘 پیشنهاد بازنگری خودکار SOP (Living SOP)</h3>
+              <div class="w-thin" style="font-size:0.77rem;">تجربیات میدانی که مکرراً جایگزین یا مکمل SOP رسمی شده‌اند</div>
+            </div>
+          </div>
+          <div id="an-living-sop-list"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 style="font-weight:900;font-size:1.02rem;">🏆 رتبه‌بندی اثرگذاری استادکاران (Expert Impact)</h3>
+              <div class="w-thin" style="font-size:0.78rem;">شناسنامه تخصص برای انگیزه‌بخشی و کاهش تماس‌های شبانه تکنسین‌های ارشد</div>
+            </div>
+            <span class="tag tag-approved">پاداش دانش</span>
+          </div>
+          <div id="an-expert-list"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Power BI Enterprise Data Pack & Live Connector -->
+      <div class="pbi-banner" id="an-pbi-card">
+        <div class="section-head" style="margin-bottom:0.45rem;">
+          <div>
+            <div style="font-weight:900;font-size:1.12rem;color:#FFFFFF;">⚡ اتصال مستقیم و خروجی آماده برای Microsoft Power BI</div>
+            <div style="font-weight:100;font-size:0.84rem;color:#CCFBF1;margin-top:0.15rem;">
+              علاوه بر داشبورد تحلیلی داخلی بالا، مدل داده تمیز Star-Schema (۶ جدول Fact/Dim) برای تحلیل پیشرفته در Power BI Desktop آماده است:
+            </div>
+          </div>
+          <span class="corp-pill online">Star-Schema v1.0</span>
+        </div>
+
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.8rem;">
+          <a href="/api/analytics/powerbi-xlsx" class="btn btn-primary btn-sm">
+            📥 دانلود دیتاست آماده Power BI (.xlsx Star-Schema)
+          </a>
+          <a href="/api/analytics/powerbi-m" class="btn btn-sm">
+            🧩 دانلود اسکریپت اتصال زنده Power Query (.pq)
+          </a>
+          <button type="button" class="btn btn-sm" id="btn-copy-pbi-url">
+            🔗 کپی لینک زنده API برای Power BI Web Connector
+          </button>
+          <a href="/api/analytics/powerbi-feed" target="_blank" class="btn btn-sm">
+            👁️ مشاهده JSON زنده ↗
+          </a>
+        </div>
+        <div style="font-weight:100;font-size:0.78rem;color:#CBD5E1;margin-top:0.65rem;">
+          راهنمای سریع Power BI Desktop: از منوی <strong>Get Data → Excel Workbook</strong> فایل Star-Schema را وارد کنید، یا برای آپدیت زنده از <strong>Get Data → Blank Query → Advanced Editor</strong> کد فایل <code>.pq</code> را پیست نمایید.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: TROUBLESHOOTING + 3D CARDS + VOICE + BOILER ENERGY LAB
+         ====================================================================== -->
+    <section id="view-sup-diag" class="hidden">
+      <div class="card" style="margin-bottom:1rem;border-right:6px solid #0B1F3A;">
+        <h2 style="font-weight:900;font-size:1.3rem;">🛠️ میز کار عیب‌یابی مستند و مهندسی انرژی</h2>
+        <div class="w-thin" style="font-size:0.86rem;">
+          با دسترسی کامل سرپرست فنی، تمامی اسناد رسمی و تخصصی را تحلیل کنید؛ هر تحلیل به‌طور خودکار در داشبورد «هوش عملیاتی» نیز ثبت می‌شود.
+        </div>
+      </div>
+
+      <div class="bento-grid-4" id="sup-demo-grid" style="margin-bottom:0.95rem;">
+        <div class="bento-card active" data-demo="boiler">
+          <img src="/static/assets/icons3d/boiler_3d.svg" class="bento-3d-img" alt="دیگ بخار" />
+          <div class="bento-title">دیگ بخار BLR-02</div>
+          <div class="bento-sub">افت فشار و دودکش ۲۵۰°C</div>
+        </div>
+        <div class="bento-card" data-demo="chiller">
+          <img src="/static/assets/icons3d/chiller_3d.svg" class="bento-3d-img" alt="چیلر" />
+          <div class="bento-title">چیلر و کلین‌روم</div>
+          <div class="bento-sub">نوسان رطوبت و پیک برق</div>
+        </div>
+        <div class="bento-card" data-demo="dty">
+          <img src="/static/assets/icons3d/dty_3d.svg" class="bento-3d-img" alt="خط DTY" />
+          <div class="bento-title">ماشین تکسچرایزینگ</div>
+          <div class="bento-sub">پارگی نخ و لرزش خط DTY</div>
+        </div>
+        <div class="bento-card dark" data-demo="plc_guard">
+          <img src="/static/assets/icons3d/plc_guard_3d.svg" class="bento-3d-img" alt="تست عدم توهم" />
+          <div class="bento-title">تست عدم توهم AI</div>
+          <div class="bento-sub">خطای ناموجود PLC</div>
+        </div>
+      </div>
+
+      <div class="two-col-main" style="margin-bottom:1rem;">
+        <div class="card">
+          <label class="field-label" for="sup-query">شرح خرابی یا علامت مشاهده‌شده:</label>
+          <textarea id="sup-query" class="textarea" rows="4">افت فشار بخار و افزایش دمای دودکش بویلر شماره ۲ به ۲۵۰ درجه سانتی‌گراد</textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <button id="sup-analyze-btn" type="button" class="btn btn-primary" style="min-width:220px;">
+              🔍 تحلیل مستند (دسترسی کامل سرپرست)
+            </button>
+            <span class="w-thin" style="font-size:0.8rem;">با کلیک روی تحلیل، صفحه خودکار به بخش نتایج پایین می‌آید.</span>
+          </div>
+        </div>
+
+        <div id="sup-voice-diag-mount"></div>
+      </div>
+
+      <div id="sup-results-section" class="hidden"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: KNOWLEDGE BASE BROWSER + VOICE EXPERIENCE CAPTURE
+         ====================================================================== -->
+    <section id="view-sup-kb" class="hidden">
+      <div class="two-col-main">
+        <div>
+          <div class="card" style="margin-bottom:0.9rem;">
+            <h2 style="font-weight:900;font-size:1.2rem;margin-bottom:0.65rem;">📚 مرورگر حافظه سازمانی (فقط اسناد تاییدشده)</h2>
+            <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:0.6rem;">
+              <input id="kb-search" class="input" placeholder="🔎 جست‌وجو در کد سند، عنوان، تجهیز یا علائم..." />
+              <select id="kb-filter-type" class="select">
+                <option value="all">همه اسناد</option>
+                <option value="official_sop">📘 فقط SOP رسمی</option>
+                <option value="technician_experience">🛠️ فقط تجربه تاییدشده</option>
+              </select>
+            </div>
+          </div>
+          <div id="sup-kb-list"></div>
+        </div>
+
+        <div>
+          <div id="sup-voice-exp-mount" style="margin-bottom:0.85rem;"></div>
+
+          <div class="card">
+            <div class="section-head">
+              <h3 style="font-weight:900;font-size:1.05rem;">🧠 ثبت تجربه فنی جدید</h3>
+              <button id="sup-fill-exp" type="button" class="btn btn-sm">📝 پر کردن نمونه</button>
+            </div>
+
+            <div id="sup-voice-raw-wrap" class="hidden" style="margin-bottom:0.6rem;">
+              <div class="alert-box alert-ok" id="sup-voice-raw-text" style="margin:0;font-size:0.82rem;font-weight:400;"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              <div>
+                <label class="field-label">تجهیز / خط:</label>
+                <input id="sup-exp-eq" class="input" value="دیگ بخار شماره ۲ (واحد تأسیسات)" />
+              </div>
+              <div>
+                <label class="field-label">عنوان تجربه:</label>
+                <input id="sup-exp-title" class="input" placeholder="مثلاً: رفع نوسان فشار بخار..." />
+              </div>
+              <div>
+                <label class="field-label">علائم کلیدی (با ویرگول جدا کنید):</label>
+                <input id="sup-exp-sym" class="input" placeholder="نوسان فشار، ضربه قوچ..." />
+              </div>
+              <div>
+                <label class="field-label">گام ۱ (بازرسی پایه):</label>
+                <input id="sup-exp-s1" class="input" />
+              </div>
+              <div>
+                <label class="field-label">گام ۲ (تنظیم تکمیلی - اختیاری):</label>
+                <input id="sup-exp-s2" class="input" />
+              </div>
+              <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.83rem;font-weight:700;">
+                <input type="checkbox" id="sup-exp-lock" checked style="width:18px;height:18px;accent-color:#0F766E;" />
+                گام ۲ در آینده نیازمند تایید سرپرست باشد
+              </label>
+              <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.83rem;font-weight:700;color:#0F766E;">
+                <input type="checkbox" id="sup-exp-direct" checked style="width:18px;height:18px;accent-color:#0F766E;" />
+                انتشار مستقیم به‌عنوان سند تاییدشده (در غیر این صورت در صف پیش‌نویس Draft ثبت می‌شود)
+              </label>
+              <button id="sup-save-exp" type="button" class="btn btn-primary btn-block">💾 ذخیره تجربه</button>
+              <div id="sup-exp-feedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: WEEKLY & MONTHLY EXECUTIVE REPORTS (PDF + EXCEL + PRINTABLE)
+         ====================================================================== -->
+    <section id="view-sup-reports" class="hidden">
+      <div class="card" style="margin-bottom:1rem;border-right:6px solid #0F766E;">
+        <div class="section-head" style="margin:0;">
+          <div>
+            <h2 style="font-weight:900;font-size:1.3rem;">📊 مرکز گزارش‌گیری رسمی (هفتگی، ماهانه و جامع)</h2>
+            <div class="w-thin" style="font-size:0.86rem;">
+              خروجی سازمانی استاندارد برای مدیران کارخانه، ممیزی GMP (فرمت PDF رسمی) و تیم مهندسی انرژی/نت (فرمت Excel چندشیته).
+            </div>
+          </div>
+          <span class="tag tag-approved" id="rep-date-range">بازه: ...</span>
+        </div>
+
+        <div class="period-tabs" id="rep-period-tabs">
+          <button type="button" class="btn btn-sm btn-primary" data-period="weekly">📅 گزارش هفتگی (۷ روز گذشته)</button>
+          <button type="button" class="btn btn-sm" data-period="monthly">🗓️ گزارش ماهانه (۳۰ روز گذشته)</button>
+          <button type="button" class="btn btn-sm" data-period="all">📚 گزارش جامع (کل سوابق)</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">تحلیل‌های عیب‌یابی در بازه</div><div class="kpi-val" id="rep-kpi-diag">۰</div></div>
+        <div class="kpi-card"><div class="kpi-label">تاییدهای سرپرست (HITL)</div><div class="kpi-val" id="rep-kpi-apr">۰ / ۰</div></div>
+        <div class="kpi-card"><div class="kpi-label">دستورکارهای صادرشده</div><div class="kpi-val" id="rep-kpi-wo">۰</div></div>
+        <div class="kpi-card"><div class="kpi-label">خسارت ماهانه پایش‌شده</div><div class="kpi-val" id="rep-kpi-loss" style="font-size:1.15rem;">۰ ت</div></div>
+      </div>
+
+      <div class="report-format-grid" id="rep-export-cards">
+        <div class="report-format-card">
+          <div>
+            <span class="tag tag-sop" style="margin-bottom:0.45rem;">پیشنهاد اول برای مدیریت و ممیزی GMP</span>
+            <h3 style="font-weight:900;font-size:1.08rem;margin-bottom:0.3rem;">📄 گزارش رسمی PDF (.pdf)</h3>
+            <p class="w-regular" style="font-size:0.84rem;color:#475569;margin:0;">
+              سند رسمی غیرقابل ویرایش با فونت فارسی کلمه، سربرگ سازمانی، جداول تایید سرپرست، دستورکارها، وضعیت حافظه و محل امضای مدیران.
+            </p>
+          </div>
+          <a id="btn-dl-pdf" href="/api/reports/export?period=weekly&fmt=pdf" class="btn btn-primary btn-block">
+            📥 دانلود مستقیم فایل PDF
+          </a>
+        </div>
+
+        <div class="report-format-card">
+          <div>
+            <span class="tag tag-approved" style="margin-bottom:0.45rem;">پیشنهاد اول برای مهندسان انرژی و نت</span>
+            <h3 style="font-weight:900;font-size:1.08rem;margin-bottom:0.3rem;">📊 گزارش تحلیلی Excel (.xlsx)</h3>
+            <p class="w-regular" style="font-size:0.84rem;color:#475569;margin:0;">
+              فایل اکسل ۵ شیته راست‌به‌چپ (خلاصه مدیریتی + نمودار میله‌ای، صف تایید، دستورکارها، حافظه سازمانی و لاگ ممیزی).
+            </p>
+          </div>
+          <a id="btn-dl-xlsx" href="/api/reports/export?period=weekly&fmt=xlsx" class="btn btn-navy btn-block">
+            📥 دانلود مستقیم فایل Excel (.xlsx)
+          </a>
+        </div>
+
+        <div class="report-format-card">
+          <div>
+            <span class="tag tag-exp" style="margin-bottom:0.45rem;">چاپ سریع A4 با رندر مرورگر</span>
+            <h3 style="font-weight:900;font-size:1.08rem;margin-bottom:0.3rem;">🖨️ پیش‌نمایش و چاپ رسمی A4</h3>
+            <p class="w-regular" style="font-size:0.84rem;color:#475569;margin:0;">
+              مشاهده صفحه رسمی گزارش پیش از ارسال و ذخیره مستقیم PDF با دقیق‌ترین چیدمان تایپوگرافی فارسی مرورگر.
+            </p>
+          </div>
+          <a id="btn-open-print" href="/api/reports/print?period=weekly" target="_blank" class="btn btn-block">
+            👁️ باز کردن پیش‌نمایش چاپی ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 style="font-weight:900;font-size:1rem;">📈 پیش‌نمایش توزیع پرونده‌ها و دانش بر حسب تجهیز</h3>
+          <span class="w-thin" style="font-size:0.8rem;" id="rep-kb-note"></span>
+        </div>
+        <div id="rep-equip-preview"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 7: USER PANEL & ON-PREMISE AI ENGINE SETTINGS (.env Synced)
+         ====================================================================== -->
+    <section id="view-sup-settings" class="hidden">
+      <div class="card" style="margin-bottom:1rem;border-right:6px solid #0F766E;">
+        <h2 style="font-weight:900;font-size:1.25rem;margin-bottom:0.2rem;">⚙️ اولویت خودکار موتور هوش مصنوعی (On-Premise First)</h2>
+        <div class="w-thin" style="font-size:0.84rem;">
+          تنظیمات و کلیدهای API ذخیره شده در اینجا به‌صورت خودکار در فایل <code>.env</code> و دیتابیس ذخیره می‌شوند و در تمام اجراهای بعدی به‌طور پیش‌فرض فعال می‌مانند.
+        </div>
+        <div id="sup-engine-chain" class="engine-chain-grid"></div>
+      </div>
+
+      <div class="two-col-even">
+        <div class="card">
+          <h3 style="font-weight:900;font-size:1.05rem;margin-bottom:0.65rem;">🔑 پیکربندی Ollama و کلیدهای AI (ذخیره دائمی در .env)</h3>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <div>
+              <label class="field-label">آدرس سرور محلی Ollama (اولویت ۱ - On-Premise):</label>
+              <input id="set-ollama-url" class="input" placeholder="http://localhost:11434" />
+            </div>
+            <div>
+              <label class="field-label">نام مدل Ollama (مثلاً qwen2.5:7b یا llama3.1):</label>
+              <input id="set-ollama-model" class="input" placeholder="qwen2.5:7b" />
+            </div>
+            <div>
+              <label class="field-label">کلید رایگان GROQ_API_KEY (اولویت ۲ - LLM + ویس فارسی):</label>
+              <input id="set-groq-key" class="input" type="password" placeholder="کلید gsk_... را یک بار اینجا یا در فایل .env وارد کنید" />
+            </div>
+            <div>
+              <label class="field-label">کلید GEMINI_API_KEY (اولویت ۳ - پشتیبان):</label>
+              <input id="set-gemini-key" class="input" type="password" placeholder="در صورت نیاز وارد کنید..." />
+            </div>
+            <div>
+              <label class="field-label">مبنای زمانی عیب‌یابی سنتی MTTR (دقیقه):</label>
+              <input id="set-baseline" class="input" type="number" min="15" max="120" value="45" />
+            </div>
+            <button id="save-settings-btn" type="button" class="btn btn-primary btn-block">💾 ذخیره دائمی در .env و تست موتور AI</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-weight:900;font-size:1.05rem;margin-bottom:0.65rem;">👤 حساب سرپرست و کنترل راهنما</h3>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <div>
+              <label class="field-label">نام سرپرست فنی (ثبت در تاییدیه‌ها و گزارش‌ها):</label>
+              <input id="sup-prof-name" class="input" />
+            </div>
+            <div>
+              <label class="field-label">واحد تحت نظارت:</label>
+              <input id="sup-prof-unit" class="input" />
+            </div>
+            <button id="sup-prof-save" type="button" class="btn btn-primary btn-block">💾 ذخیره نام سرپرست</button>
+            <hr style="border:none;border-top:1px solid #E2E8F0;margin:0.4rem 0;" />
+            <button id="sup-replay-tour" type="button" class="btn btn-block">💡 اجرای مجدد خوش‌آمدگویی و راهنمای شناور</button>
+            <a href="/" class="btn btn-block">🚪 خروج و بازگشت به درگاه ورود</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/voice.js"></script>
+  <script src="/static/js/tour.js"></script>
+  <script src="/static/js/supervisor.js"></script>
+</body>
+</html>

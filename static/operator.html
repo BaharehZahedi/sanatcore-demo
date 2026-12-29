@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>درگاه اپراتور (PWA) | حافظه صنعت</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/static/assets/pwa-icon.svg" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <link rel="stylesheet" href="/static/css/corporate.css" />
+</head>
+<body>
+  <!-- Compact Welcome Modal Over Main Page -->
+  <div id="welcome-modal" class="modal-backdrop hidden">
+    <div class="welcome-card">
+      <div class="tag tag-sop" style="margin-bottom:0.5rem;">📱 درگاه اپراتور (PWA) · نسخه ۳.۰</div>
+      <h2 style="font-weight:900;font-size:1.22rem;margin-bottom:0.2rem;">
+        به نسخه اولیه حافظه صنعتی خوش آمدید!
+      </h2>
+      <div class="w-regular" style="font-size:0.86rem;color:#475569;margin-bottom:0.75rem;">
+        ترتیب کارها در این درگاه برای سرعت بالا پای دستگاه به این شکل است:
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۱</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">انتخاب قطعه یا ضبط ویس فارسی</div>
+          <div class="w-thin" style="font-size:0.78rem;">یکی از ۴ کارت سه‌بعدی تجهیز را لمس کنید یا با دکمه‌های «شروع ضبط» و «قطع ویس» خطا را بگویید.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۲</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">تحلیل مستند و مشاهده چک‌لیست مجاز</div>
+          <div class="w-thin" style="font-size:0.78rem;">با زدن «تحلیل مستند»، صفحه خودکار پایین می‌آید و مراحل مجاز + انرژی نمایش داده می‌شود.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۳</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">درخواست زنده باز کردن قفل از سرپرست</div>
+          <div class="w-thin" style="font-size:0.78rem;">برای گام‌های حساس دکمه درخواست تایید را بزنید تا لحظه‌ای در پنل سرپرست باز شود.</div>
+        </div>
+      </div>
+      <div class="welcome-step">
+        <div class="welcome-num">۴</div>
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">ثبت صوتی و سریع تجربه پایان تعمیر</div>
+          <div class="w-thin" style="font-size:0.78rem;">در تب «ثبت تجربه» راهکار موفق را با ویس بگویید تا به‌صورت پیش‌نویس امن (Draft) برای تایید سرپرست ارسال شود.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.55rem;margin-top:0.85rem;">
+        <button id="welcome-start-btn" class="btn btn-primary" style="flex:1.4;">شروع کار ←</button>
+        <button id="welcome-skip-btn" class="btn" style="flex:1;">شروع بدون راهنما</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pwa-shell">
+    <!-- Top Compact Dark Corporate PWA Bar -->
+    <header class="pwa-header">
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <div class="brand-mark" style="width:36px;height:36px;font-size:1rem;">ح</div>
+        <div>
+          <div style="font-weight:900;font-size:1rem;line-height:1.15;">درگاه اپراتور · حافظه صنعت</div>
+          <div style="font-weight:100;font-size:0.74rem;color:#99F6E4;" id="op-user-subtitle">...</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.4rem;">
+        <button id="pwa-install-btn" class="btn btn-sm btn-primary hidden">📲 نصب اپ</button>
+        <a href="/supervisor" target="_blank" class="btn btn-sm" style="padding:0.35rem 0.65rem;font-size:0.76rem;">
+          🖥️ پنل سرپرست
+        </a>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Troubleshoot & Live Approval -->
+    <section id="view-op-diag">
+      <div class="section-head">
+        <h3 id="op-demo-title" style="font-weight:900;font-size:1rem;">۱. انتخاب سریع تجهیز دمو</h3>
+        <span id="op-engine-badge" class="tag tag-locked" style="font-size:0.72rem;">در حال اتصال...</span>
+      </div>
+
+      <div id="op-demo-grid" class="bento-grid-2" style="margin-bottom:0.9rem;">
+        <div class="bento-card active" data-demo="boiler">
+          <img src="/static/assets/icons3d/boiler_3d.svg" class="bento-3d-img" alt="دیگ بخار" />
+          <div class="bento-title">دیگ بخار BLR-02</div>
+          <div class="bento-sub">افت فشار و دودکش ۲۵۰°C</div>
+        </div>
+        <div class="bento-card" data-demo="chiller">
+          <img src="/static/assets/icons3d/chiller_3d.svg" class="bento-3d-img" alt="چیلر و کلین‌روم" />
+          <div class="bento-title">چیلر و کلین‌روم</div>
+          <div class="bento-sub">نوسان رطوبت و پیک برق</div>
+        </div>
+        <div class="bento-card" data-demo="dty">
+          <img src="/static/assets/icons3d/dty_3d.svg" class="bento-3d-img" alt="خط DTY" />
+          <div class="bento-title">ماشین تکسچرایزینگ</div>
+          <div class="bento-sub">پارگی نخ و لرزش خط DTY</div>
+        </div>
+        <div class="bento-card dark" data-demo="plc_guard">
+          <img src="/static/assets/icons3d/plc_guard_3d.svg" class="bento-3d-img" alt="قفل عدم توهم AI" />
+          <div class="bento-title">تست عدم توهم AI</div>
+          <div class="bento-sub">خطای ناموجود PLC</div>
+        </div>
+      </div>
+
+      <!-- 3D Voice Capture Widget (Dedicated Start + Stop + Timer + Upload) -->
+      <div id="op-voice-diag-mount" style="margin-bottom:0.9rem;"></div>
+
+      <!-- Fault Text + Analyze CTA -->
+      <div class="card" style="margin-bottom:1rem;">
+        <label class="field-label" for="op-query">۲. شرح خرابی یا کد خطا:</label>
+        <textarea id="op-query" class="textarea" rows="3">افت فشار بخار و افزایش دمای دودکش بویلر شماره ۲ به ۲۵۰ درجه سانتی‌گراد</textarea>
+        <div style="margin-top:0.75rem;">
+          <button id="op-analyze-btn" type="button" class="btn btn-primary btn-block" style="padding:0.78rem;font-size:0.96rem;">
+            🔍 تحلیل مستند و دریافت چک‌لیست مجاز
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Anchor & Container -->
+      <div id="op-results-section" class="hidden"></div>
+    </section>
+
+    <!-- VIEW 2: Quick 30s Voice + Form Experience Capture -->
+    <section id="view-op-capture" class="hidden">
+      <!-- 3D Voice Recorder specifically for Experience Capture -->
+      <div id="op-voice-exp-mount" style="margin-bottom:0.9rem;"></div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 style="font-weight:900;font-size:1.05rem;">🧠 فرم ثبت تجربه تعمیر (حلقه یادگیری)</h3>
+            <div class="w-thin" style="font-size:0.79rem;">می‌توانید بالا ویس بگیرید تا فیلدها خودکار پر شوند، یا دستی تکمیل کنید.</div>
+          </div>
+          <button id="op-fill-exp-btn" type="button" class="btn btn-sm">📝 نمونه آماده</button>
+        </div>
+
+        <div id="op-voice-raw-wrap" class="hidden" style="margin:0.55rem 0;">
+          <div class="alert-box alert-ok" id="op-voice-raw-text" style="margin:0;font-size:0.82rem;font-weight:400;"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.7rem;margin-top:0.6rem;">
+          <div>
+            <label class="field-label">تجهیز / خط:</label>
+            <input id="op-exp-eq" class="input" value="دیگ بخار شماره ۲ (واحد تأسیسات)" />
+          </div>
+          <div>
+            <label class="field-label">عنوان خلاصه تجربه:</label>
+            <input id="op-exp-title" class="input" placeholder="مثلاً: رفع نوسان فشار بخار به دلیل گیرپاژ تله بخار" />
+          </div>
+          <div>
+            <label class="field-label">علائم کلیدی (با ویرگول جدا کنید):</label>
+            <input id="op-exp-sym" class="input" placeholder="نوسان فشار بخار، ضربه قوچ، صدای تقه" />
+          </div>
+          <div>
+            <label class="field-label">گام ۱ (بازرسی یا اقدام ایمن):</label>
+            <input id="op-exp-s1" class="input" placeholder="بررسی دمای تله‌های بخار با ترمومتر لیزری..." />
+          </div>
+          <div>
+            <label class="field-label">گام ۲ (تنظیم تکمیلی - اختیاری):</label>
+            <input id="op-exp-s2" class="input" placeholder="شست‌وشوی صافی قبل از تله بخار..." />
+          </div>
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;font-weight:700;">
+            <input type="checkbox" id="op-exp-lock" checked style="width:18px;height:18px;accent-color:#0F766E;" />
+            گام ۲ در مراجعات بعدی نیازمند تایید سرپرست باشد
+          </label>
+          <button id="op-save-exp-btn" type="button" class="btn btn-primary btn-block">
+            📤 ارسال پیش‌نویس تجربه برای تایید سرپرست (Draft → Verified)
+          </button>
+          <div id="op-exp-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Operator Profile & Role Switch -->
+    <section id="view-op-profile" class="hidden">
+      <div class="card" style="margin-bottom:0.9rem;">
+        <h3 style="font-weight:900;font-size:1.08rem;margin-bottom:0.6rem;">👤 پنل کاربری اپراتور / تکنسین</h3>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div>
+            <label class="field-label">نام و نام خانوادگی:</label>
+            <input id="op-prof-name" class="input" />
+          </div>
+          <div>
+            <label class="field-label">نقش دسترسی (RBAC):</label>
+            <select id="op-prof-role" class="select">
+              <option value="operator">👷 اپراتور خط (دسترسی پایه)</option>
+              <option value="technician">🔧 تکنسین نت (دسترسی تخصصی)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">واحد عملیاتی:</label>
+            <select id="op-prof-unit" class="select">
+              <option>واحد تأسیسات و مهندسی انرژی</option>
+              <option>خط تکسچرایزینگ DTY (تولید)</option>
+              <option>واحد نگهداری و تعمیرات (PM)</option>
+              <option>واحد تضمین کیفیت و کلین‌روم (GMP)</option>
+            </select>
+          </div>
+          <button id="op-prof-save" type="button" class="btn btn-primary btn-block">💾 ذخیره مشخصات</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="font-weight:900;font-size:0.98rem;margin-bottom:0.65rem;">🧭 راهنما و خروج</h4>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;">
+          <button id="op-replay-tour" type="button" class="btn btn-block">💡 اجرای مجدد خوش‌آمدگویی و راهنمای شناور</button>
+          <a href="/supervisor" class="btn btn-navy btn-block">🖥️ رفتن به پنل وب سرپرست</a>
+          <a href="/" class="btn btn-block">🚪 خروج و بازگشت به درگاه ورود</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="pwa-bottom-nav">
+    <button type="button" class="pwa-tab-btn active" id="tab-op-diag" data-view="diag">
+      <span style="font-size:1.15rem;">🛠️</span>
+      <span>عیب‌یابی</span>
+    </button>
+    <button type="button" class="pwa-tab-btn" id="tab-op-capture" data-view="capture">
+      <span style="font-size:1.15rem;">🧠</span>
+      <span>ثبت تجربه</span>
+    </button>
+    <button type="button" class="pwa-tab-btn" id="tab-op-profile" data-view="profile">
+      <span style="font-size:1.15rem;">👤</span>
+      <span>حساب من</span>
+    </button>
+  </nav>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/voice.js"></script>
+  <script src="/static/js/tour.js"></script>
+  <script src="/static/js/operator.js"></script>
+</body>
+</html>

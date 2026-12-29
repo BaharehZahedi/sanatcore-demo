@@ -1,0 +1,31 @@
+services:
+  factory-agent:
+    build: .
+    container_name: factory-memory-agent
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_URL=${OLLAMA_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:7b}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # اختیاری: اجرای کاملاً محلی Ollama داخل همان سرور کارخانه با دستور:
+  # docker compose --profile local-ai up -d
+  ollama:
+    image: ollama/ollama:latest
+    container_name: factory-ollama
+    profiles: ["local-ai"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

@@ -1,0 +1,21 @@
+{
+  "name": "حافظه هوشمند صنعت — درگاه اپراتور",
+  "short_name": "حافظه صنعت",
+  "description": "دستیار عملیاتی عیب‌یابی مستند، گزارش صوتی فارسی و مهندسی انرژی کف کارخانه",
+  "start_url": "/operator",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071324",
+  "theme_color": "#0B1F3A",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/static/assets/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

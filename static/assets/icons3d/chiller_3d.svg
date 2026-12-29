@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <radialGradient id="shCh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1F3A" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#0B1F3A" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1F3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="chLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <linearGradient id="chRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="fanGlow" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="45%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#042F2E"/>
+    </radialGradient>
+    <radialGradient id="coolMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="90" cy="121" rx="64" ry="13" fill="url(#shCh)"/>
+  <circle cx="90" cy="48" r="46" fill="url(#coolMist)"/>
+
+  <!-- 3D Isometric Chiller Chassis -->
+  <polygon points="90,26 150,55 90,84 30,55" fill="url(#chTop)" stroke="#E2E8F0" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="30,55 90,84 90,116 30,87" fill="url(#chLeft)" stroke="#1E3A5F" stroke-width="1" stroke-linejoin="round"/>
+  <polygon points="150,55 90,84 90,116 150,87" fill="url(#chRight)" stroke="#334155" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Left Face Condenser Cooling Fins -->
+  <line x1="38" y1="67" x2="82" y2="88" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <line x1="38" y1="75" x2="82" y2="96" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <line x1="38" y1="83" x2="82" y2="104" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Right Face Control Panel Badge -->
+  <polygon points="102,86 140,68 140,86 102,104" fill="#09111F" stroke="#475569" stroke-width="1"/>
+  <circle cx="111" cy="91" r="2.8" fill="#10B981"/>
+  <circle cx="120" cy="87" r="2.8" fill="#38BDF8"/>
+  <circle cx="129" cy="83" r="2.8" fill="#F59E0B"/>
+
+  <!-- Twin 3D Metallic Cooling Turbines on Top -->
+  <g transform="translate(72, 54)">
+    <ellipse cx="0" cy="0" rx="18" ry="10.5" fill="#0F172A" stroke="#64748B" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="13.5" ry="7.8" fill="url(#fanGlow)"/>
+    <path d="M-9,0 L9,0 M0,-5.5 L0,5.5" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="0" cy="0" r="3" fill="#F8FAFC"/>
+  </g>
+  <g transform="translate(109, 54)">
+    <ellipse cx="0" cy="0" rx="18" ry="10.5" fill="#0F172A" stroke="#64748B" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="13.5" ry="7.8" fill="url(#fanGlow)"/>
+    <path d="M-9,0 L9,0 M0,-5.5 L0,5.5" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="0" cy="0" r="3" fill="#F8FAFC"/>
+  </g>
+</svg>

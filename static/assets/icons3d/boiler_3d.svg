@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <radialGradient id="floorSh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0B1F3A" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#0B1F3A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B1F3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelCyl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="22%" stop-color="#94A3B8"/>
+      <stop offset="55%" stop-color="#334155"/>
+      <stop offset="85%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="capFront" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="35%" stop-color="#94A3B8"/>
+      <stop offset="78%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#09111F"/>
+    </radialGradient>
+    <linearGradient id="chimneyMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="35%" stop-color="#94A3B8"/>
+      <stop offset="62%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="amberCore" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="35%" stop-color="#F59E0B"/>
+      <stop offset="80%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </radialGradient>
+    <radialGradient id="heatAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassRing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft 3D Ground Shadow -->
+  <ellipse cx="90" cy="120" rx="64" ry="13" fill="url(#floorSh)"/>
+
+  <!-- Boiler Support Cradle Legs -->
+  <path d="M52 102 L48 117 L64 117 L66 104 Z" fill="#0F172A"/>
+  <path d="M114 102 L116 117 L132 117 L128 102 Z" fill="#0F172A"/>
+
+  <!-- Flue Exhaust Chimney Stack -->
+  <circle cx="122" cy="24" r="22" fill="url(#heatAura)"/>
+  <rect x="112" y="24" width="20" height="44" rx="4" fill="url(#chimneyMetal)"/>
+  <ellipse cx="122" cy="24" rx="10" ry="3.8" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1"/>
+  <!-- Heat Vapor Ribbons -->
+  <path d="M118 16 C116 11, 122 9, 120 4" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <path d="M126 17 C129 12, 124 9, 127 4" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Main 3D Cylindrical Pressure Drum -->
+  <rect x="34" y="48" width="102" height="60" rx="28" fill="url(#steelCyl)"/>
+  <!-- Metallic Band Straps -->
+  <rect x="74" y="48" width="7" height="60" fill="url(#brassRing)" opacity="0.9"/>
+  <rect x="106" y="48" width="7" height="60" fill="url(#brassRing)" opacity="0.9"/>
+  <!-- Specular Top Gloss Highlight -->
+  <rect x="46" y="54" width="80" height="7" rx="3.5" fill="#FFFFFF" opacity="0.45"/>
+
+  <!-- Front 3D Hemispherical Burner End-Cap -->
+  <ellipse cx="54" cy="78" rx="26" ry="30" fill="url(#capFront)" stroke="#CBD5E1" stroke-width="0.9"/>
+  <!-- Glowing Burner Sight-Glass Core -->
+  <circle cx="54" cy="78" r="14" fill="url(#amberCore)" stroke="#334155" stroke-width="2.5"/>
+  <ellipse cx="49" cy="73" rx="4.5" ry="3" fill="#FFFFFF" opacity="0.65" transform="rotate(-25 49 73)"/>
+
+  <!-- 3D Top Pressure Gauge Dial -->
+  <rect x="86" y="34" width="6" height="15" fill="#475569"/>
+  <circle cx="89" cy="28" r="11" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+  <circle cx="89" cy="28" r="8" fill="#F8FAFC"/>
+  <path d="M84 25 A6 6 0 0 1 95 27" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <line x1="89" y1="28" x2="94" y2="24" stroke="#0B1F3A" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="89" cy="28" r="1.8" fill="#DC2626"/>
+</svg>

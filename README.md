@@ -10,7 +10,7 @@
 ![Docker](https://img.shields.io/badge/Docker-On--Premise-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-Star%20Schema%20Ready-F2C811?style=flat-square&logo=powerbi&logoColor=black)
 
-> **دموی زنده آنلاین (بدون نیاز به نصب):** `[پس از انتشار روی Render لینک را اینجا قرار دهید]`
+> **دموی زنده آنلاین (بدون نیاز به نصب):** `[https://sanatcore-demo.onrender.com]`
 > - درگاه موبایل‌محور اپراتور (PWA): `/operator`
 > - پنل وب سرپرست و هوش عملیاتی: `/supervisor`
 
